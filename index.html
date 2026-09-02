@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyride Hungary – Élményrepülés Paratrike-al</title>
+    <style>
+        :root {
+            --brand-orange: #ff6b00;
+            --brand-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--brand-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80') center/cover;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 3px solid var(--brand-orange);
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--brand-orange); }
+
+        .tagline {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #2d2d2d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            color: var(--brand-orange);
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .price-badge {
+            background: var(--brand-orange);
+            color: #fff;
+            font-size: 24px;
+            font-weight: 800;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #2e2e2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #2a2a2a;
+            color: #fff;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: var(--brand-orange);
+            outline: none;
+        }
+
+        .btn {
+            background: var(--brand-orange);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        .rules-box {
+            background: #261a10;
+            border-left: 4px solid var(--brand-orange);
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .queue-status {
+            text-align: center;
+            padding: 15px;
+            background: #242424;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">SKYRIDE <span>HUNGARY</span></div>
+        <div class="tagline">Élményrepülés a szél és a szabadság szerelmeseinek</div>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. BEMUTATKOZÁS & ÉLMÉNY -->
+        <div class="card">
+            <h2>🪂 A Repülés Élménye</h2>
+            <p>Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén! Biztonságos, tapasztalt pilótával és professzionális felszereléssel várunk, hogy felülről csodálhasd meg a tájat.</p>
+            
+            <div class="price-badge">40.000 Ft / fő</div>
+            
+            <ul class="features-list">
+                <li>✅ <strong>Teljes repülési élmény</strong> profi tandempilótával</li>
+                <li>🎟️ <strong>Exkluzív, névre szóló voucher kártya</strong> (ajándéknak is tökéletes)</li>
+                <li>📹 <strong>3D-s emlékvideó</strong> (3-4 perces válogatás a teljes repülésedről)</li>
+            </ul>
+        </div>
+
+        <!-- 2. BIZTONSÁG & IDŐJÁRÁS (ELVÁRÁS-MENEDZSMEN) -->
+        <div class="card">
+            <h2>🌤️ Hogyan repülünk? (Biztonság mindenekelőtt)</h2>
+            <p>Mivel a paratrike erősen <strong>szélérzékeny</strong> eszköz, nálunk a biztonságod az első számú szabály.</p>
+            
+            <div class="rules-box">
+                <strong>📍 Mikor repülünk?</strong><br>
+                Kizárólag a legnyugodtabb esti szélviszonyok között, **napnyugta előtt kb. 1,5 órával** találkozunk a helyszínen.<br><br>
+                <strong>🎯 Hogyan zajlik a szervezés?</strong><br>
+                Az időjárási ablakoktól függően a szezon során legfeljebb 3 konkrét időpontot ajánlunk fel neked.
+            </div>
+        </div>
+
+        <!-- 3. ONLINE REGISZTRÁCIÓS ŰRLAP -->
+        <div class="card">
+            <h2>📝 Jelentkezés Repülésre</h2>
+            <form id="publicRegisterForm">
+                <div class="form-group">
+                    <label>Teljes neved *</label>
+                    <input type="text" id="regName" required placeholder="pl. Kovács János">
+                </div>
+                <div class="form-group">
+                    <label>Súlyod kg-ban (a felszállási súlyszámításhoz) *</label>
+                    <input type="number" id="regWeight" required placeholder="75">
+                </div>
+                <div class="form-group">
+                    <label>Telefonszámod *</label>
+                    <input type="tel" id="regPhone" required placeholder="+36301234567">
+                </div>
+                <div class="form-group">
+                    <label>Tervezett időszak / hónap</label>
+                    <input type="text" id="regPeriod" placeholder="pl. Május közepe / Hétvégék">
+                </div>
+                <button type="submit" class="btn">Regisztráció Beküldése</button>
+            </form>
+        </div>
+
+        <!-- 4. VÁRÓLISTA KERESŐ UTASOKNAK -->
+        <div class="card">
+            <h2>🔍 Hol tartok a várólistán?</h2>
+            <p style="font-size:14px; color:var(--text-muted);">Írd be a regisztrált telefonszámodat a státuszod ellenőrzéséhez:</p>
+            <div class="form-group">
+                <input type="tel" id="checkPhone" placeholder="+36301234567">
+            </div>
+            <button class="btn" style="background:#333;" onclick="checkQueueStatus()">Státusz Lekérése</button>
+            
+            <div id="statusResult" class="queue-status" style="display:none;"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Skyride Hungary. Minden jog fenntartva. | Biztonságos Paratrike Élményrepülés
+    </footer>
+
+    <script>
+        document.getElementById("publicRegisterForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("regName").value;
+            const phone = document.getElementById("regPhone").value;
+            
+            // Sikeres regisztráció szimuláció
+            alert(`Köszönjük a jelentkezést, ${name}! Sikeresen rögzítettünk a várólistán. Hamarosan keressük a részletekkel!`);
+            document.getElementById("publicRegisterForm").reset();
+        });
+
+        function checkQueueStatus() {
+            const phone = document.getElementById("checkPhone").value.trim();
+            const resultDiv = document.getElementById("statusResult");
+            
+            if (!phone) {
+                alert("Kérlek add meg a telefonszámodat!");
+                return;
+            }
+
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `✅ <strong>A regisztrációd aktív!</strong><br>A várólista elején vagy. Amint kedvező esti időjárási ablak nyílik (napnyugta -1.5 óra), SMS-ben küldjük a felajánlott időpontot!`;
+        }
+    </script>
+</body>
+</html>
