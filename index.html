@@ -99,7 +99,7 @@
             font-size: 14px;
         }
 
-        input, select {
+        input {
             width: 100%;
             padding: 12px;
             border-radius: 8px;
@@ -165,45 +165,43 @@
 
     <div class="container">
 
-        <!-- 1. BEMUTATKOZÁS & ÉLMÉNY -->
+        <!-- 1. BEMUTATKOZÁS -->
         <div class="card">
             <h2>🪂 A Repülés Élménye</h2>
-            <p>Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén! Biztonságos, tapasztalt pilótával és professzionális felszereléssel várunk, hogy felülről csodálhasd meg a tájat.</p>
+            <p>Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén! Biztonságos, tapasztalt pilótával és professzionális felszereléssel várunk.</p>
             
             <div class="price-badge">40.000 Ft / fő</div>
             
             <ul class="features-list">
                 <li>✅ <strong>Teljes repülési élmény</strong> profi tandempilótával</li>
-                <li>🎟️ <strong>Exkluzív, névre szóló voucher kártya</strong> (ajándéknak is tökéletes)</li>
-                <li>📹 <strong>3D-s emlékvideó</strong> (3-4 perces válogatás a teljes repülésedről)</li>
+                <li>🎟️ <strong>Exkluzív, névre szóló voucher kártya</strong></li>
+                <li>📹 <strong>3D-s emlékvideó</strong> a repülésről</li>
             </ul>
         </div>
 
-        <!-- 2. BIZTONSÁG & IDŐJÁRÁS -->
+        <!-- 2. BIZTONSÁG -->
         <div class="card">
-            <h2>🌤️ Hogyan repülünk? (Biztonság mindenekelőtt)</h2>
-            <p>Mivel a paratrike erősen <strong>szélérzékeny</strong> eszköz, nálunk a biztonságod az első számú szabály.</p>
-            
+            <h2>🌤️ Hogyan repülünk?</h2>
             <div class="rules-box">
                 <strong>📍 Mikor repülünk?</strong><br>
-                Kizárólag a legnyugodtabb esti szélviszonyok között, **napnyugta előtt kb. 1,5 órával** találkozunk a helyszínen.<br><br>
-                <strong>🎯 Hogyan zajlik a szervezés?</strong><br>
-                Az időjárási ablakoktól függően a szezon során legfeljebb 3 konkrét időpontot ajánlunk fel neked.
+                Kizárólag a legnyugodtabb esti szélviszonyok között, **napnyugta előtt kb. 1,5 órával** találkozunk.<br><br>
+                <strong>🎯 Időpont felajánlás:</strong><br>
+                Az időjárástól függően a szezon során legfeljebb 3 konkrét időpontot ajánlunk fel neked.
             </div>
         </div>
 
-      <!-- 3. ONLINE REGISZTRÁCIÓS ŰRLAP (Mobilbiztos megoldás) -->
-        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) {alert('Köszönjük a jelentkezést! Sikeresen rögzítettünk a várólistán.'); document.getElementById('publicRegisterForm').reset();}"></iframe>
+        <!-- 3. MOBILBIZTOS REGISZTRÁCIÓS ŰRLAP -->
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window.submitted){alert('Köszönjük a jelentkezést! Sikeresen rögzítettünk a várólistán.'); document.getElementById('publicRegisterForm').reset();}"></iframe>
 
         <div class="card">
             <h2>📝 Jelentkezés Repülésre</h2>
-            <form id="publicRegisterForm" action="https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
+            <form id="publicRegisterForm" action="https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec" method="POST" target="hidden_iframe" onsubmit="window.submitted=true;">
                 <div class="form-group">
                     <label>Teljes neved *</label>
                     <input type="text" name="name" required placeholder="pl. Kovács János">
                 </div>
                 <div class="form-group">
-                    <label>Súlyod kg-ban (a felszállási súlyszámításhoz) *</label>
+                    <label>Súlyod kg-ban (felszállási súlyszámításhoz) *</label>
                     <input type="number" name="weight" required placeholder="75">
                 </div>
                 <div class="form-group">
@@ -218,7 +216,7 @@
             </form>
         </div>
 
-        <!-- 4. VÁRÓLISTA KERESŐ UTASOKNAK -->
+        <!-- 4. VÁRÓLISTA LEKÉRDEZÉS -->
         <div class="card">
             <h2>🔍 Hol tartok a várólistán?</h2>
             <p style="font-size:14px; color:var(--text-muted);">Írd be a regisztrált telefonszámodat a státuszod ellenőrzéséhez:</p>
@@ -233,54 +231,12 @@
     </div>
 
     <footer>
-        &copy; 2026 Skyride Hungary. Minden jog fenntartva. | Biztonságos Paratrike Élményrepülés
+        &copy; 2026 Skyride Hungary. Minden jog fenntartva.
     </footer>
 
     <script>
         const SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec";
 
-        // 1. REGISZTRÁCIÓ BEKÜLDÉSE (Garantált adatátvitel URL-encoded formátumban)
-        document.getElementById("publicRegisterForm").addEventListener("submit", function(e) {
-            e.preventDefault();
-            
-            const submitBtn = document.getElementById("submitBtn");
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Küldés folyamatban...";
-
-            const name = document.getElementById("regName").value;
-            const weight = document.getElementById("regWeight").value;
-            const phone = document.getElementById("regPhone").value;
-            const period = document.getElementById("regPeriod").value;
-
-            const formData = new URLSearchParams();
-            formData.append("name", name);
-            formData.append("weight", weight);
-            formData.append("phone", phone);
-            formData.append("period", period);
-
-            fetch(SPREADSHEET_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-                body: formData.toString()
-            })
-            .then(() => {
-                alert(`Köszönjük a jelentkezést, ${name}! Sikeresen rögzítettünk a várólistán.`);
-                document.getElementById("publicRegisterForm").reset();
-            })
-            .catch(error => {
-                console.error("Hiba:", error);
-                alert("Hiba történt a beküldés során.");
-            })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Regisztráció Beküldése";
-            });
-        });
-
-        // 2. VÁRÓLISTA STÁTUSZ LEKÉRDEZÉSE
         function checkQueueStatus() {
             const phone = document.getElementById("checkPhone").value.trim();
             const resultDiv = document.getElementById("statusResult");
@@ -294,38 +250,34 @@
             checkBtn.disabled = true;
             checkBtn.innerText = "Lekérdezés...";
             resultDiv.style.display = "block";
-            resultDiv.innerHTML = "⏳ Lekérdezés a Google rendszeréből...";
+            resultDiv.innerHTML = "⏳ Lekérdezés folyamatban...";
 
             fetch(`${SPREADSHEET_URL}?phone=${encodeURIComponent(phone)}`)
             .then(response => response.json())
             .then(data => {
                 if (data.result === "found") {
                     let statusHtml = `👤 <strong>Szia ${data.name}!</strong><br>`;
-                    
                     if (data.status === "Várakozik") {
                         statusHtml += `⏳ Státuszod: <strong>Várakozik</strong><br>`;
                         statusHtml += `📊 Helyezésed a várólistán: <strong>${data.position}. hely</strong><br><br>`;
                         statusHtml += `<small style="color:var(--text-muted)">Amint kedvező esti időjárási ablak nyílik (napnyugta -1.5 óra), SMS-ben küldjük a felajánlott időpontot!</small>`;
                     } else if (data.status === "Repült" || data.status === "Kész") {
-                        statusHtml += `✅ <strong>A repülésed sikeresen teljesítve!</strong> 🎉<br>Köszönjük, hogy a Skyride Hungary-vel repültél!`;
-                    } else if (data.status === "Értesítve") {
-                        statusHtml += `📩 <strong>Időpont felajánlva!</strong><br>Hamarosan keresünk vagy már elküldtük az időpontot SMS-ben.`;
+                        statusHtml += `✅ <strong>A repülésed sikeresen teljesítve!</strong> 🎉`;
                     } else {
                         statusHtml += `📌 Státuszod: <strong>${data.status}</strong>`;
                     }
-                    
                     resultDiv.innerHTML = statusHtml;
                 } else {
-                    resultDiv.innerHTML = `❌ <strong>Nem található regisztráció ezzel a telefonszámmal.</strong><br><small style="color:var(--text-muted)">Kérlek ellenőrizd a megadott számot, vagy regisztrálj fennebb!</small>`;
+                    resultDiv.innerHTML = `❌ <strong>Nem található regisztráció ezzel a telefonszámmal.</strong>`;
                 }
             })
             .catch(error => {
                 console.error("Hiba:", error);
-                resultDiv.innerHTML = "⚠️ Hiba történt a státusz lekérdezésekor. Próbáld újra később!";
+                resultDiv.innerHTML = "⚠️ Hiba történt a lekérdezéskor.";
             })
             .finally(() => {
                 checkBtn.disabled = false;
-                checkBtn.innerText = "Státusz LekÉRDEZÉSE";
+                checkBtn.innerText = "Státusz Lekérése";
             });
         }
     </script>
