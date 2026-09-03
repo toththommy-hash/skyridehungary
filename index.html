@@ -192,27 +192,29 @@
             </div>
         </div>
 
-        <!-- 3. ONLINE REGISZTRÁCIÓS ŰRLAP -->
+      <!-- 3. ONLINE REGISZTRÁCIÓS ŰRLAP (Mobilbiztos megoldás) -->
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) {alert('Köszönjük a jelentkezést! Sikeresen rögzítettünk a várólistán.'); document.getElementById('publicRegisterForm').reset();}"></iframe>
+
         <div class="card">
             <h2>📝 Jelentkezés Repülésre</h2>
-            <form id="publicRegisterForm">
+            <form id="publicRegisterForm" action="https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
                 <div class="form-group">
                     <label>Teljes neved *</label>
-                    <input type="text" id="regName" required placeholder="pl. Kovács János">
+                    <input type="text" name="name" required placeholder="pl. Kovács János">
                 </div>
                 <div class="form-group">
                     <label>Súlyod kg-ban (a felszállási súlyszámításhoz) *</label>
-                    <input type="number" id="regWeight" required placeholder="75">
+                    <input type="number" name="weight" required placeholder="75">
                 </div>
                 <div class="form-group">
                     <label>Telefonszámod *</label>
-                    <input type="tel" id="regPhone" required placeholder="+36301234567">
+                    <input type="tel" name="phone" required placeholder="+36301234567">
                 </div>
                 <div class="form-group">
                     <label>Tervezett időszak / hónap</label>
-                    <input type="text" id="regPeriod" placeholder="pl. Május közepe / Hétvégék">
+                    <input type="text" name="period" placeholder="pl. Május közepe / Hétvégék">
                 </div>
-                <button type="submit" class="btn" id="submitBtn">Regisztráció Beküldése</button>
+                <button type="submit" class="btn">Regisztráció Beküldése</button>
             </form>
         </div>
 
