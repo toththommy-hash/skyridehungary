@@ -235,9 +235,9 @@
     </footer>
 
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec";
+        const SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec";
 
-        // 1. REGISZTRÁCIÓ BEKÜLDÉSE GOOGLE SHEETS & TELEGRAM FELÉ
+        // 1. REGISZTRÁCIÓ BEKÜLDÉSE (Garantált adatátvitel URL-encoded formátumban)
         document.getElementById("publicRegisterForm").addEventListener("submit", function(e) {
             e.preventDefault();
             
@@ -245,21 +245,27 @@
             submitBtn.disabled = true;
             submitBtn.innerText = "Küldés folyamatban...";
 
-            const payload = {
-                name: document.getElementById("regName").value,
-                weight: document.getElementById("regWeight").value,
-                phone: document.getElementById("regPhone").value,
-                period: document.getElementById("regPeriod").value
-            };
+            const name = document.getElementById("regName").value;
+            const weight = document.getElementById("regWeight").value;
+            const phone = document.getElementById("regPhone").value;
+            const period = document.getElementById("regPeriod").value;
 
-            fetch(SCRIPT_URL, {
+            const formData = new URLSearchParams();
+            formData.append("name", name);
+            formData.append("weight", weight);
+            formData.append("phone", phone);
+            formData.append("period", period);
+
+            fetch(SPREADSHEET_URL, {
                 method: "POST",
                 mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formData.toString()
             })
             .then(() => {
-                alert(`Köszönjük a jelentkezést, ${payload.name}! Sikeresen rögzítettünk a várólistán.`);
+                alert(`Köszönjük a jelentkezést, ${name}! Sikeresen rögzítettünk a várólistán.`);
                 document.getElementById("publicRegisterForm").reset();
             })
             .catch(error => {
@@ -272,7 +278,7 @@
             });
         });
 
-        // 2. VÁRÓLISTA STÁTUSZ LEKÉRDEZÉSE A GOOGLE SHEETS-BŐL
+        // 2. VÁRÓLISTA STÁTUSZ LEKÉRDEZÉSE
         function checkQueueStatus() {
             const phone = document.getElementById("checkPhone").value.trim();
             const resultDiv = document.getElementById("statusResult");
@@ -288,14 +294,14 @@
             resultDiv.style.display = "block";
             resultDiv.innerHTML = "⏳ Lekérdezés a Google rendszeréből...";
 
-            fetch(`${SCRIPT_URL}?phone=${encodeURIComponent(phone)}`)
+            fetch(`${SPREADSHEET_URL}?phone=${encodeURIComponent(phone)}`)
             .then(response => response.json())
             .then(data => {
                 if (data.result === "found") {
                     let statusHtml = `👤 <strong>Szia ${data.name}!</strong><br>`;
                     
                     if (data.status === "Várakozik") {
-                        statusHtml += `⏳ Statuszod: <strong>Várakozik</strong><br>`;
+                        statusHtml += `⏳ Státuszod: <strong>Várakozik</strong><br>`;
                         statusHtml += `📊 Helyezésed a várólistán: <strong>${data.position}. hely</strong><br><br>`;
                         statusHtml += `<small style="color:var(--text-muted)">Amint kedvező esti időjárási ablak nyílik (napnyugta -1.5 óra), SMS-ben küldjük a felajánlott időpontot!</small>`;
                     } else if (data.status === "Repült" || data.status === "Kész") {
@@ -317,7 +323,7 @@
             })
             .finally(() => {
                 checkBtn.disabled = false;
-                checkBtn.innerText = "Státusz Lekérése";
+                checkBtn.innerText = "Státusz LekÉRDEZÉSE";
             });
         }
     </script>
