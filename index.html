@@ -23,7 +23,7 @@
         }
 
         .header {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80') center/cover;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('hero.jpg') center/cover;
             text-align: center;
             padding: 60px 20px;
             border-bottom: 3px solid var(--brand-orange);
@@ -164,7 +164,6 @@
 
     <div class="container">
 
-        <!-- 1. BEMUTATKOZÁS & ÉLMÉNY -->
         <div class="card">
             <h2>🪂 A Repülés Élménye</h2>
             <p>Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén! Biztonságos, tapasztalt pilótával és professzionális felszereléssel várunk, hogy felülről csodálhasd meg a tájat.</p>
@@ -178,7 +177,6 @@
             </ul>
         </div>
 
-        <!-- 2. BIZTONSÁG & IDŐJÁRÁS (ELVÁRÁS-MENEDZSMEN) -->
         <div class="card">
             <h2>🌤️ Hogyan repülünk? (Biztonság mindenekelőtt)</h2>
             <p>Mivel a paratrike erősen <strong>szélérzékeny</strong> eszköz, nálunk a biztonságod az első számú szabály.</p>
@@ -191,7 +189,6 @@
             </div>
         </div>
 
-        <!-- 3. ONLINE REGISZTRÁCIÓS ŰRLAP -->
         <div class="card">
             <h2>📝 Jelentkezés Repülésre</h2>
             <form id="publicRegisterForm">
@@ -211,11 +208,10 @@
                     <label>Tervezett időszak / hónap</label>
                     <input type="text" id="regPeriod" placeholder="pl. Május közepe / Hétvégék">
                 </div>
-                <button type="submit" class="btn">Regisztráció Beküldése</button>
+                <button type="submit" class="btn" id="submitBtn">Regisztráció Beküldése</button>
             </form>
         </div>
 
-        <!-- 4. VÁRÓLISTA KERESŐ UTASOKNAK -->
         <div class="card">
             <h2>🔍 Hol tartok a várólistán?</h2>
             <p style="font-size:14px; color:var(--text-muted);">Írd be a regisztrált telefonszámodat a státuszod ellenőrzéséhez:</p>
@@ -234,14 +230,55 @@
     </footer>
 
     <script>
+        const TELEGRAM_BOT_TOKEN = "8836432036:AAFqYNYJtcFkAiyQT_0K2y20tI6ZY31RBak";
+        const TELEGRAM_CHAT_ID = "8825150315";
+
         document.getElementById("publicRegisterForm").addEventListener("submit", function(e) {
             e.preventDefault();
-            const name = document.getElementById("regName").value;
-            const phone = document.getElementById("regPhone").value;
             
-            // Sikeres regisztráció szimuláció
-            alert(`Köszönjük a jelentkezést, ${name}! Sikeresen rögzítettünk a várólistán. Hamarosan keressük a részletekkel!`);
-            document.getElementById("publicRegisterForm").reset();
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Küldés folyamatban...";
+
+            const name = document.getElementById("regName").value;
+            const weight = document.getElementById("regWeight").value;
+            const phone = document.getElementById("regPhone").value;
+            const period = document.getElementById("regPeriod").value || "Nincs megadva";
+
+            const messageText = `🪂 *ÚJ SKYRIDE JELENTKEZÉS!*\n\n` +
+                                `👤 *Név:* ${name}\n` +
+                                `⚖️ *Súly:* ${weight} kg\n` +
+                                `📞 *Telszám:* \`${phone}\`\n` +
+                                `📅 *Időszak:* ${period}`;
+
+            fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: messageText,
+                    parse_mode: "Markdown"
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.ok) {
+                    alert(`Köszönjük a jelentkezést, ${name}! Sikeresen rögzítettünk a várólistán.`);
+                    document.getElementById("publicRegisterForm").reset();
+                } else {
+                    alert("Hiba történt a beküldés során. Győződj meg róla, hogy elindítottad a botot Telegramon!");
+                }
+            })
+            .catch(error => {
+                console.error("Hiba:", error);
+                alert("Hiba történt a kapcsolat során.");
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Regisztráció Beküldése";
+            });
         });
 
         function checkQueueStatus() {
