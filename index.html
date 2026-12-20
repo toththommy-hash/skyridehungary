@@ -1,286 +1,244 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skyride Hungary – Élményrepülés Paratrike-al</title>
-    <style>
-        :root {
-            --brand-orange: #ff6b00;
-            --brand-dark: #121212;
-            --card-bg: #1e1e1e;
-            --text-light: #f1f5f9;
-            --text-muted: #94a3b8;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--brand-dark);
-            color: var(--text-light);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        .header {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('hero.jpg') center/cover;
-            text-align: center;
-            padding: 60px 20px;
-            border-bottom: 3px solid var(--brand-orange);
-        }
-
-        .logo {
-            font-size: 36px;
-            font-weight: 900;
-            letter-spacing: 2px;
-        }
-
-        .logo span { color: var(--brand-orange); }
-
-        .tagline {
-            font-size: 18px;
-            color: var(--text-muted);
-            margin-top: 10px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
-            border: 1px solid #2d2d2d;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        }
-
-        h2 {
-            color: var(--brand-orange);
-            margin-top: 0;
-            font-size: 22px;
-        }
-
-        .price-badge {
-            background: var(--brand-orange);
-            color: #fff;
-            font-size: 24px;
-            font-weight: 800;
-            padding: 8px 16px;
-            border-radius: 8px;
-            display: inline-block;
-            margin: 10px 0;
-        }
-
-        .features-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .features-list li {
-            padding: 8px 0;
-            border-bottom: 1px solid #2e2e2e;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #333;
-            background: #2a2a2a;
-            color: #fff;
-            box-sizing: border-box;
-            font-size: 15px;
-        }
-
-        input:focus {
-            border-color: var(--brand-orange);
-            outline: none;
-        }
-
-        .btn {
-            background: var(--brand-orange);
-            color: #fff;
-            border: none;
-            width: 100%;
-            padding: 14px;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 16px;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-
-        .btn:hover { opacity: 0.9; }
-
-        .rules-box {
-            background: #261a10;
-            border-left: 4px solid var(--brand-orange);
-            padding: 15px;
-            border-radius: 6px;
-            font-size: 14px;
-            margin-top: 15px;
-        }
-
-        .queue-status {
-            text-align: center;
-            padding: 15px;
-            background: #242424;
-            border-radius: 8px;
-            margin-top: 10px;
-            font-size: 15px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyRideHungary – Élményrepülés paratrike-kal</title>
+<meta name="description" content="40 perces élményrepülés paratrike-kal, ajándék 3D videóval. Ajándék voucher is vásárolható.">
+<style>
+:root{--orange:#ff6b00;--dark:#121212;--card:#1e1e1e;--text:#f1f5f9;--muted:#a8b3c2;--line:#2d2d2d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--dark);color:var(--text);margin:0;line-height:1.6}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 8%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.35))}
+.hero .inner{position:relative;padding:32px 20px 44px;max-width:900px;margin:0 auto;width:100%}
+.logo{font-size:clamp(38px,9vw,64px);font-weight:900;letter-spacing:1px;line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.logo span{color:var(--orange)}
+.tagline{font-size:clamp(17px,4.5vw,22px);color:#e8edf4;margin:12px 0 24px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.cta{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:18px;padding:15px 34px;border-radius:999px;text-decoration:none;box-shadow:0 6px 24px rgba(255,107,0,.45)}
+.cta:active{transform:scale(.98)}
+.wrap{max-width:900px;margin:0 auto;padding:8px 16px 20px}
+section{margin:34px 0}
+h2{font-size:26px;margin:0 0 14px}h2 .em{margin-right:6px}
+.lead{color:var(--muted);margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center}
+.card .big{font-size:30px;font-weight:900;color:var(--orange);line-height:1.15}
+.card .lbl{color:var(--muted);font-size:14px;margin-top:6px}
+.videobox{max-width:380px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.videobox video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;background:#222;aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
+.gallery img.loaded{opacity:1}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 20px}
+.gift{background:linear-gradient(135deg,#2a1a08,#1e1e1e 60%);border:1px solid #4a2c10;border-radius:16px;padding:24px 20px}
+label{display:block;margin-bottom:5px;color:var(--muted);font-size:14px}
+.form-group{margin-bottom:15px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#2a2a2a;color:#fff;font-size:16px}
+input:focus{border-color:var(--orange);outline:none}
+.btn{background:var(--orange);color:#fff;border:none;width:100%;padding:15px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.btn.secondary{background:#333}
+.msg{display:none;margin-top:14px;padding:14px;border-radius:10px;font-size:15px;text-align:center}
+.msg.ok{display:block;background:#12351c;border:1px solid #1f6b35}
+.msg.info{display:block;background:#242424;border:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 2px}
+footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13px}
+</style>
 </head>
 <body>
 
-    <div class="header">
-        <div class="logo">SKYRIDE <span>HUNGARY</span></div>
-        <div class="tagline">Élményrepülés a szél és a szabadság szerelmeseinek</div>
+<header class="hero">
+  <img class="bg" data-media="media/hero.jpg.b64" alt="Paratrike naplementében">
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="logo">SkyRide<span>Hungary</span></div>
+    <p class="tagline">Élményrepülés a szél és a szabadság szerelmeseinek — nézd meg a világot fentről!</p>
+    <a class="cta" href="#jelentkezes">Jelentkezem 🪂</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="em">🪂</span>Az élmény</h2>
+    <p class="lead">Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén, tapasztalt pilótával. Kizárólag a legnyugodtabb esti szélviszonyok között repülünk: napnyugta előtt kb. 1,5 órával találkozunk, és az időjárástól függően a szezon során legfeljebb 3 konkrét időpontot ajánlunk fel neked.</p>
+    <div class="cards">
+      <div class="card"><div class="big">40 perc</div><div class="lbl">repülési élmény profi tandempilótával</div></div>
+      <div class="card"><div class="big">3D videó</div><div class="lbl">ajándék emlékvideó a repülésedről</div></div>
+      <div class="card"><div class="big">45 000 Ft</div><div class="lbl">fejenként, névre szóló voucher kártyával</div></div>
     </div>
+  </section>
 
-    <div class="container">
-
-        <!-- 1. BEMUTATKOZÁS -->
-        <div class="card">
-            <h2>🪂 A Repülés Élménye</h2>
-            <p>Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén! Biztonságos, tapasztalt pilótával és professzionális felszereléssel várunk.</p>
-            
-            <div class="price-badge">45 000 Ft / fő</div>
-            
-            <ul class="features-list">
-                <li>✅ <strong>40 perces repülési élmény</strong> profi tandempilótával</li>
-                <li>🎟️ <strong>Exkluzív, névre szóló voucher kártya</strong></li>
-                <li>📹 <strong>Ajándék 3D-s emlékvideó</strong> a repülésről</li>
-            </ul>
-            <p>🎁 <strong>Ajándék voucher is vásárolható</strong> – a most megvásárolt voucherek 2027 tavaszán–nyarán repülhetők le. Jelentkezéskor a tervezett időszak mezőben jelezd, ha ajándékba szánod.</p>
-        </div>
-
-        <!-- 2. BIZTONSÁG -->
-        <div class="card">
-            <h2>🌤️ Hogyan repülünk?</h2>
-            <div class="rules-box">
-                <strong>📍 Mikor repülünk?</strong><br>
-                Kizárólag a legnyugodtabb esti szélviszonyok között, <strong>napnyugta előtt kb. 1,5 órával</strong> találkozunk.<br><br>
-                <strong>🎯 Időpont felajánlás:</strong><br>
-                Az időjárástól függően a szezon során legfeljebb 3 konkrét időpontot ajánlunk fel neked.
-            </div>
-        </div>
-
-        <!-- 3. MOBILBIZTOS REGISZTRÁCIÓS ŰRLAP -->
-        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window.submitted){alert('Köszönjük a jelentkezést! Sikeresen rögzítettünk a várólistán.'); document.getElementById('publicRegisterForm').reset();}"></iframe>
-
-        <div class="card">
-            <h2>📝 Jelentkezés Repülésre</h2>
-            <form id="publicRegisterForm" action="https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec" method="POST" target="hidden_iframe" onsubmit="window.submitted=true;">
-                <div class="form-group">
-                    <label>Teljes neved *</label>
-                    <input type="text" name="name" required placeholder="pl. Kovács János">
-                </div>
-                <div class="form-group">
-                    <label>Súlyod kg-ban (felszállási súlyszámításhoz) *</label>
-                    <input type="number" name="weight" required placeholder="75">
-                </div>
-                <div class="form-group">
-                    <label>Telefonszámod *</label>
-                    <input type="tel" name="phone" required placeholder="+36301234567">
-                </div>
-                <div class="form-group">
-                    <label>Tervezett időszak / hónap</label>
-                    <input type="text" name="period" placeholder="pl. Május közepe / Hétvégék">
-                </div>
-                <button type="submit" class="btn">Regisztráció Beküldése</button>
-            </form>
-        </div>
-
-        <!-- 4. VÁRÓLISTA LEKÉRDEZÉS -->
-        <div class="card">
-            <h2>🔍 Hol tartok a várólistán?</h2>
-            <p style="font-size:14px; color:var(--text-muted);">Írd be a regisztrált telefonszámodat a státuszod ellenőrzéséhez:</p>
-            <div class="form-group">
-                <input type="tel" id="checkPhone" placeholder="+36301234567">
-            </div>
-            <button class="btn" id="checkBtn" style="background:#333;" onclick="checkQueueStatus()">Státusz Lekérése</button>
-            
-            <div id="statusResult" class="queue-status" style="display:none;"></div>
-        </div>
-
+  <section>
+    <h2><span class="em">🎬</span>Ízelítő a levegőből</h2>
+    <div class="videobox">
+      <video id="teaser" muted loop playsinline preload="none" data-media="media/kedvcsinalo.mp4.b64" data-poster="media/poster.jpg.b64"></video>
     </div>
+  </section>
 
-    <footer>
-        &copy; 2026 Skyride Hungary. Minden jog fenntartva.
-    </footer>
+  <section>
+    <h2><span class="em">📸</span>Pillanatok a repülésekről</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
 
-    <script>
-        const SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec";
+  <section class="gift">
+    <h2><span class="em">🎁</span>Ajándék voucher</h2>
+    <p>Az élmény ajándékba is adható — születésnapra, évfordulóra, karácsonyra. A most megvásárolt voucherek <strong>2027 tavaszán–nyarán</strong> repülhetők le. Jelentkezéskor a tervezett időszak mezőben jelezd, ha ajándékba szánod, és azt is, kinek szól.</p>
+    <a class="cta" href="#jelentkezes">Vouchert kérek</a>
+  </section>
 
-        function checkQueueStatus() {
-            const phone = document.getElementById("checkPhone").value.trim();
-            const resultDiv = document.getElementById("statusResult");
-            const checkBtn = document.getElementById("checkBtn");
-            
-            if (!phone) {
-                alert("Kérlek add meg a telefonszámodat!");
-                return;
-            }
+  <section id="jelentkezes" class="panel">
+    <h2><span class="em">📝</span>Jelentkezés repülésre</h2>
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+    <form id="publicRegisterForm" action="https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec" method="POST" target="hidden_iframe">
+      <div class="form-group">
+        <label for="f-name">Teljes neved *</label>
+        <input type="text" id="f-name" name="name" required placeholder="pl. Kovács János" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="f-weight">Súlyod kg-ban (felszállási súlyszámításhoz) *</label>
+        <input type="number" id="f-weight" name="weight" required placeholder="75" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label for="f-phone">Telefonszámod *</label>
+        <input type="tel" id="f-phone" name="phone" required placeholder="+36301234567" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label for="f-period">Tervezett időszak / hónap</label>
+        <input type="text" id="f-period" name="period" placeholder="pl. Május közepe / Hétvégék">
+      </div>
+      <button type="submit" class="btn" id="submitBtn">Regisztráció beküldése</button>
+      <div id="formMsg" class="msg" role="status"></div>
+    </form>
+  </section>
 
-            checkBtn.disabled = true;
-            checkBtn.innerText = "Lekérdezés...";
-            resultDiv.style.display = "block";
-            resultDiv.innerHTML = "⏳ Lekérdezés folyamatban...";
+  <section class="panel">
+    <h2><span class="em">🔍</span>Hol tartok a várólistán?</h2>
+    <p class="lead">Írd be a regisztrált telefonszámodat a státuszod ellenőrzéséhez:</p>
+    <div class="form-group">
+      <input type="tel" id="checkPhone" placeholder="+36301234567" autocomplete="tel">
+    </div>
+    <button class="btn secondary" id="checkBtn" onclick="checkQueueStatus()">Státusz lekérése</button>
+    <div id="statusResult" class="msg info" style="display:none;"></div>
+  </section>
 
-            fetch(`${SPREADSHEET_URL}?phone=${encodeURIComponent(phone)}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.result === "found") {
-                    let statusHtml = `👤 <strong>Szia ${data.name}!</strong><br>`;
-                    if (data.status === "Várakozik") {
-                        statusHtml += `⏳ Státuszod: <strong>Várakozik</strong><br>`;
-                        statusHtml += `📊 Helyezésed a várólistán: <strong>${data.position}. hely</strong><br><br>`;
-                        statusHtml += `<small style="color:var(--text-muted)">Amint kedvező esti időjárási ablak nyílik (napnyugta előtt kb. 1,5 órával), SMS-ben küldjük a felajánlott időpontot!</small>`;
-                    } else if (data.status === "Repült" || data.status === "Kész") {
-                        statusHtml += `✅ <strong>A repülésed sikeresen teljesítve!</strong> 🎉`;
-                    } else {
-                        statusHtml += `📌 Státuszod: <strong>${data.status}</strong>`;
-                    }
-                    resultDiv.innerHTML = statusHtml;
-                } else {
-                    resultDiv.innerHTML = `❌ <strong>Nem található regisztráció ezzel a telefonszámmal.</strong>`;
-                }
-            })
-            .catch(error => {
-                console.error("Hiba:", error);
-                resultDiv.innerHTML = "⚠️ Hiba történt a lekérdezéskor.";
-            })
-            .finally(() => {
-                checkBtn.disabled = false;
-                checkBtn.innerText = "Státusz Lekérése";
-            });
+  <section>
+    <h2><span class="em">❓</span>Gyakori kérdések</h2>
+    <details><summary>Mennyi ideig tart a repülés?</summary><p>40 percet töltünk a levegőben, profi tandempilótával.</p></details>
+    <details><summary>Mi jár az élményhez?</summary><p>Ajándék 3D emlékvideó készül a repülésedről, és névre szóló voucher kártyát is kapsz.</p></details>
+    <details><summary>Mikor repülünk?</summary><p>Kizárólag nyugodt esti szélben: napnyugta előtt kb. 1,5 órával találkozunk. Az időjárástól függően legfeljebb 3 konkrét időpontot ajánlunk fel a szezon során.</p></details>
+    <details><summary>Hogyan jelentkezem?</summary><p>Töltsd ki a fenti űrlapot a neveddel, súlyoddal és telefonszámoddal. A státuszodat később a telefonszámoddal tudod lekérdezni ezen az oldalon.</p></details>
+    <details><summary>Ajándékba is adható?</summary><p>Igen, ajándék voucher vásárolható. A most megvásárolt voucherek 2027 tavaszán–nyarán repülhetők le; jelentkezéskor jelezd a tervezett időszak mezőben, hogy ajándékba szánod.</p></details>
+  </section>
+
+</main>
+
+<footer>&copy; 2026 SkyRideHungary. Minden jog fenntartva.</footer>
+
+<script>
+const SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxNuHDPmw5Dbu7elBH9j-JTs9kaUXvcehXH3V6mxnPC3p7HGyNiu0mO/exec";
+
+/* --- Média betöltése (a repóban base64 szövegként tárolt fájlok) --- */
+const mediaCache = {};
+function loadMedia(path, type) {
+  if (!mediaCache[path]) {
+    mediaCache[path] = fetch(path).then(r => r.text()).then(b64 => {
+      const bin = atob(b64.trim());
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], {type: type}));
+    });
+  }
+  return mediaCache[path];
+}
+const GALLERY = [{"src": "media/gal-01-tavasz.jpg.b64", "alt": "Tavaszi repülés sárga repceföld fölött"}, {"src": "media/gal-02-holegballon.jpg.b64", "alt": "Hőlégballon a távolban"}, {"src": "media/gal-03-folyo.jpg.b64", "alt": "Folyó és település a magasból"}, {"src": "media/gal-04-nyar.jpg.b64", "alt": "Nyári repülés, utas a fedélzeten"}, {"src": "media/gal-05-naplemente.jpg.b64", "alt": "Naplemente a levegőből"}, {"src": "media/gal-06-mosoly.jpg.b64", "alt": "Mosolygó, integető utas"}, {"src": "media/gal-07-osz.jpg.b64", "alt": "Őszi színek a levegőből"}, {"src": "media/gal-08-zold-mezo.jpg.b64", "alt": "Paratrike zöld mező fölött"}];
+const galleryEl = document.getElementById('gallery');
+GALLERY.forEach(item => {
+  const fig = document.createElement('figure');
+  const img = document.createElement('img');
+  img.alt = item.alt; img.loading = 'lazy'; img.dataset.media = item.src;
+  fig.appendChild(img); galleryEl.appendChild(fig);
+});
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el);
+    if (el.tagName === 'VIDEO') {
+      loadMedia(el.dataset.poster, 'image/jpeg').then(u => el.poster = u).catch(()=>{});
+      loadMedia(el.dataset.media, 'video/mp4').then(u => { el.src = u; el.play().catch(()=>{}); }).catch(()=>{});
+    } else {
+      loadMedia(el.dataset.media, 'image/jpeg').then(u => { el.src = u; el.classList.add('loaded'); }).catch(()=>{});
+    }
+  });
+}, {rootMargin: '300px'});
+document.querySelectorAll('img[data-media], video[data-media]').forEach(el => io.observe(el));
+
+/* --- Jelentkezési űrlap visszajelzése --- */
+let submitted = false;
+const form = document.getElementById('publicRegisterForm');
+const formMsg = document.getElementById('formMsg');
+const submitBtn = document.getElementById('submitBtn');
+form.addEventListener('submit', () => {
+  submitted = true;
+  submitBtn.disabled = true;
+  submitBtn.innerText = 'Küldés...';
+  formMsg.className = 'msg info';
+  formMsg.innerText = '⏳ Jelentkezés küldése...';
+});
+document.getElementById('hidden_iframe').addEventListener('load', () => {
+  if (!submitted) return;
+  submitted = false;
+  formMsg.className = 'msg ok';
+  formMsg.innerHTML = '✅ <strong>Köszönjük a jelentkezést!</strong> Rögzítettünk a várólistán. A státuszodat a telefonszámoddal tudod lekérdezni lentebb.';
+  form.reset();
+  submitBtn.disabled = false;
+  submitBtn.innerText = 'Regisztráció beküldése';
+});
+
+/* --- Várólista státusz --- */
+function checkQueueStatus() {
+  const phone = document.getElementById('checkPhone').value.trim();
+  const resultDiv = document.getElementById('statusResult');
+  const checkBtn = document.getElementById('checkBtn');
+  if (!phone) { alert('Kérlek add meg a telefonszámodat!'); return; }
+  checkBtn.disabled = true;
+  checkBtn.innerText = 'Lekérdezés...';
+  resultDiv.style.display = 'block';
+  resultDiv.className = 'msg info';
+  resultDiv.innerHTML = '⏳ Lekérdezés folyamatban...';
+  fetch(SPREADSHEET_URL + '?phone=' + encodeURIComponent(phone))
+    .then(response => response.json())
+    .then(data => {
+      if (data.result === 'found') {
+        let html = '👤 <strong>Szia ' + data.name + '!</strong><br>';
+        if (data.status === 'Várakozik') {
+          html += '⏳ Státuszod: <strong>Várakozik</strong><br>';
+          html += '📊 Helyezésed a várólistán: <strong>' + data.position + '. hely</strong><br><br>';
+          html += '<small>Amint kedvező esti időjárási ablak nyílik (napnyugta előtt kb. 1,5 órával), SMS-ben küldjük a felajánlott időpontot!</small>';
+        } else if (data.status === 'Repült' || data.status === 'Kész') {
+          html += '✅ <strong>A repülésed sikeresen teljesítve!</strong> 🎉';
+        } else {
+          html += '📌 Státuszod: <strong>' + data.status + '</strong>';
         }
-    </script>
+        resultDiv.innerHTML = html;
+      } else {
+        resultDiv.innerHTML = '❌ <strong>Nem található regisztráció ezzel a telefonszámmal.</strong>';
+      }
+    })
+    .catch(error => {
+      console.error('Hiba:', error);
+      resultDiv.innerHTML = '⚠️ Hiba történt a lekérdezéskor.';
+    })
+    .finally(() => {
+      checkBtn.disabled = false;
+      checkBtn.innerText = 'Státusz lekérése';
+    });
+}
+</script>
 </body>
 </html>
