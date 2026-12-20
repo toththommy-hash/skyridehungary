@@ -57,6 +57,18 @@ details p{color:var(--muted);margin:10px 0 2px}
 .quote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:0}
 .quote p{margin:0 0 12px;font-size:16px}
 .quote footer{padding:0;text-align:left;color:var(--orange);font-weight:700;font-size:13px}
+.exp{display:inline-block;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;margin:0 0 20px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.safety .intro{display:grid;grid-template-columns:1fr;gap:16px;align-items:center}
+@media(min-width:640px){.safety .intro{grid-template-columns:1.1fr .9fr}}
+.safety .machine{margin:0;border-radius:14px;overflow:hidden;background:#222}
+.safety .machine img{width:100%;height:100%;min-height:200px;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
+.safety .machine img.loaded{opacity:1}
+.safety .machine figcaption{font-size:13px;color:var(--muted);padding:8px 12px;background:rgba(255,255,255,.04)}
+.safety details{background:rgba(255,255,255,.04);border:1px solid rgba(31,74,115,.9);margin:18px 0 0}
+.safety details summary{font-size:17px;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.safety details summary::-webkit-details-marker{display:none}
+.safety details summary::after{content:"▾";color:var(--orange);font-size:20px;transition:transform .25s}
+.safety details[open] summary::after{transform:rotate(180deg)}
 footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -68,6 +80,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
   <div class="inner">
     <div class="logo">SkyRide<span>Hungary</span></div>
     <p class="tagline">Élményrepülés a szél és a szabadság szerelmeseinek — nézd meg a világot fentről!</p>
+    <p class="exp">👨‍✈️ Közel 20 éves szakmai tapasztalattal</p><br>
     <a class="cta" href="#jelentkezes">Jelentkezem 🪂</a>
   </div>
 </header>
@@ -100,7 +113,18 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
   <section class="safety">
     <h2><span class="em">🛡️</span>Biztonság</h2>
     <p class="slogan">A biztonság nem tűr kompromisszumot.</p>
-    <p class="lead">Magyarországon egyedülálló a gépünk: egy Fresh Breeze XCitor kétszemélyes motorschirm-trike — ez az egyetlen példány az országban, és nálunk repülhetsz vele.</p>
+    <div class="intro">
+      <div>
+        <p class="lead">Ez nem egy „sufni-tuning” repülő eszköz. A Fresh Breeze XCitor gyári, német gyártású, DULV-engedélyes kétszemélyes motorschirm-trike — Magyarországon ez az egyetlen példány, és nálunk repülhetsz vele, közel 20 éves szakmai tapasztalattal rendelkező pilótával.</p>
+        <p class="lead">Akit érdekelnek a részletek — mentőrendszer, engedély, terhelési teszt, éves felülvizsgálat —, az egy kattintással lenyithatja őket:</p>
+      </div>
+      <figure class="machine">
+        <img data-media="media/gal-08-zold-mezo.jpg.b64" alt="Fresh Breeze XCitor trike repülés közben, zöld mező fölött" loading="lazy">
+        <figcaption>A Fresh Breeze XCitor — Magyarországon egyedüli példány</figcaption>
+      </figure>
+    </div>
+    <details>
+      <summary>🛡️ Biztonság — részletek</summary>
     <ul>
       <li><strong>🇩🇪 DULV típusengedély</strong><span>A német ultrakönnyű szövetség (DULV) mintaellenőrzésével rendelkezik (Gerätekennblatt DULV.58605-71), a német biztonsági és légialkalmassági vizsgálatot 2004-ben teljesítette.</span></li>
       <li><strong>🪂 Rakétás mentőrendszer</strong><span>Gyári Magnum 450 mentőrendszer: vészhelyzetben a mentőernyő 3 másodperc alatt nyílik, a kioldókar mindkét utas számára elérhető.</span></li>
@@ -109,6 +133,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
       <li><strong>🛞 Stabil futómű</strong><span>Széles nyomtáv és nagy hátsó kerekek: rendkívül billenés- és borulásálló, megbocsátó felszállási és leszállási viselkedés, rugózott futóművel.</span></li>
       <li><strong>🔧 Évente felülvizsgált</strong><span>A gép minden évben felülvizsgálaton esik át. Motorja Hirth 3503, 67 LE, elektronikus befecskendezéssel és vízhűtéssel, centrifugálkuplunggal a biztonságos startért és leszállásért.</span></li>
     </ul>
+    </details>
   </section>
 
   <section>
