@@ -47,6 +47,12 @@ input:focus{border-color:var(--orange);outline:none}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
 details p{color:var(--muted);margin:10px 0 2px}
+.safety{background:linear-gradient(135deg,#0d2137,#1e1e1e 65%);border:1px solid #1f4a73;border-radius:16px;padding:24px 20px}
+.safety .slogan{font-size:20px;font-weight:900;color:#fff;margin:0 0 10px}
+.safety ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.safety li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px 16px}
+.safety li strong{display:block;color:#fff;margin-bottom:4px}
+.safety li span{color:var(--muted);font-size:14px}
 footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -66,7 +72,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
 
   <section>
     <h2><span class="em">🪂</span>Az élmény</h2>
-    <p class="lead">Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén, tapasztalt pilótával. Kizárólag a legnyugodtabb esti szélviszonyok között repülünk: napnyugta előtt kb. 1,5 órával találkozunk, és az időjárástól függően a szezon során legfeljebb 3 konkrét időpontot ajánlunk fel neked.</p>
+    <p class="lead">Gyere és éld át a tökéletes szabadságot egy Fresh Breeze Xcitor paratrike fedélzetén, tapasztalt pilótával. Kizárólag a legnyugodtabb esti szélviszonyok között repülünk: napnyugta előtt kb. 1,5 órával találkozunk, és az időjárástól függően a szezon során legfeljebb 3 konkrét időpontot ajánlunk fel neked. A repülési szezon <strong>tavasztól ősz végéig</strong> tart.</p>
     <div class="cards">
       <div class="card"><div class="big">40 perc</div><div class="lbl">repülési élmény profi tandempilótával</div></div>
       <div class="card"><div class="big">3D videó</div><div class="lbl">ajándék emlékvideó a repülésedről</div></div>
@@ -86,9 +92,24 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
     <div class="gallery" id="gallery"></div>
   </section>
 
+
+  <section class="safety">
+    <h2><span class="em">🛡️</span>Biztonság</h2>
+    <p class="slogan">A biztonság nem tűr kompromisszumot.</p>
+    <p class="lead">Magyarországon egyedülálló a gépünk: egy Fresh Breeze XCitor kétszemélyes motorschirm-trike — ez az egyetlen példány az országban, és nálunk repülhetsz vele.</p>
+    <ul>
+      <li><strong>🇩🇪 DULV típusengedély</strong><span>A német ultrakönnyű szövetség (DULV) mintaellenőrzésével rendelkezik (Gerätekennblatt DULV.58605-71), a német biztonsági és légialkalmassági vizsgálatot 2004-ben teljesítette.</span></li>
+      <li><strong>🪂 Rakétás mentőrendszer</strong><span>Gyári Magnum 450 mentőrendszer: vészhelyzetben a mentőernyő 3 másodperc alatt nyílik, a kioldókar mindkét utas számára elérhető.</span></li>
+      <li><strong>💪 6 g-ra tesztelt váz</strong><span>Kézzel készült alumínium keretszerkezet, német minőségi szabvány szerint 6 g terhelési teszttel ellenőrizve. A keret felső ívei maximális védelmet nyújtanak az utasoknak.</span></li>
+      <li><strong>🎛️ Pitch Control System</strong><span>A PCS csökkenti a bólintó mozgást, és magas klappstabilitást ad — az ernyő összeomlásával szembeni stabilitást —, akár 80 km/h sebességtartományban.</span></li>
+      <li><strong>🛞 Stabil futómű</strong><span>Széles nyomtáv és nagy hátsó kerekek: rendkívül billenés- és borulásálló, megbocsátó felszállási és leszállási viselkedés, rugózott futóművel.</span></li>
+      <li><strong>🔧 Évente felülvizsgált</strong><span>A gép minden évben felülvizsgálaton esik át. Motorja Hirth 3503, 67 LE, elektronikus befecskendezéssel és vízhűtéssel, centrifugálkuplunggal a biztonságos startért és leszállásért.</span></li>
+    </ul>
+  </section>
+
   <section class="gift">
     <h2><span class="em">🎁</span>Ajándék voucher</h2>
-    <p>Az élmény ajándékba is adható — születésnapra, évfordulóra, karácsonyra. A most megvásárolt voucherek <strong>2027 tavaszán–nyarán</strong> repülhetők le. Jelentkezéskor a tervezett időszak mezőben jelezd, ha ajándékba szánod, és azt is, kinek szól.</p>
+    <p>Az élmény ajándékba is adható — születésnapra, évfordulóra, karácsonyra. A most megvásárolt voucherek a <strong>2027-es szezonban, tavasztól ősz végéig</strong> repülhetők le. Jelentkezéskor a tervezett időszak mezőben jelezd, ha ajándékba szánod, és azt is, kinek szól.</p>
     <a class="cta" href="#jelentkezes">Vouchert kérek</a>
   </section>
 
@@ -131,9 +152,10 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
     <h2><span class="em">❓</span>Gyakori kérdések</h2>
     <details><summary>Mennyi ideig tart a repülés?</summary><p>40 percet töltünk a levegőben, profi tandempilótával.</p></details>
     <details><summary>Mi jár az élményhez?</summary><p>Ajándék 3D emlékvideó készül a repülésedről, és névre szóló voucher kártyát is kapsz.</p></details>
-    <details><summary>Mikor repülünk?</summary><p>Kizárólag nyugodt esti szélben: napnyugta előtt kb. 1,5 órával találkozunk. Az időjárástól függően legfeljebb 3 konkrét időpontot ajánlunk fel a szezon során.</p></details>
+    <details><summary>Mikor lehet repülni?</summary><p>A repülési szezon tavasztól ősz végéig tart. Kizárólag nyugodt esti szélben: napnyugta előtt kb. 1,5 órával találkozunk. Az időjárástól függően legfeljebb 3 konkrét időpontot ajánlunk fel a szezon során.</p></details>
+    <details><summary>Mennyire biztonságos?</summary><p>A biztonság nem tűr kompromisszumot. A Fresh Breeze XCitor Magyarországon egyedüli példány, DULV típusengedéllyel (DULV.58605-71), gyári Magnum 450 rakétás mentőrendszerrel, amely vészhelyzetben 3 másodperc alatt nyílik, és 6 g terhelésre tesztelt alumínium vázzal. A gép évente felülvizsgálaton esik át.</p></details>
     <details><summary>Hogyan jelentkezem?</summary><p>Töltsd ki a fenti űrlapot a neveddel, súlyoddal és telefonszámoddal. A státuszodat később a telefonszámoddal tudod lekérdezni ezen az oldalon.</p></details>
-    <details><summary>Ajándékba is adható?</summary><p>Igen, ajándék voucher vásárolható. A most megvásárolt voucherek 2027 tavaszán–nyarán repülhetők le; jelentkezéskor jelezd a tervezett időszak mezőben, hogy ajándékba szánod.</p></details>
+    <details><summary>Ajándékba is adható?</summary><p>Igen, ajándék voucher vásárolható. A most megvásárolt voucherek a 2027-es szezonban, tavasztól ősz végéig repülhetők le; jelentkezéskor jelezd a tervezett időszak mezőben, hogy ajándékba szánod.</p></details>
   </section>
 
 </main>
