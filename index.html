@@ -93,7 +93,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
 <body>
 
 <header class="hero">
-  <img class="bg" data-media="media/hero.jpg.b64" alt="Paratrike naplementében">
+  <img class="bg" data-media="media/hero-v2.jpg.b64" alt="Paratrike naplementében">
   <div class="shade"></div>
   <img class="brandlogo" data-media="media/logo.png.b64" alt="Skyride logó">
   <div class="inner">
@@ -290,7 +290,7 @@ const SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxN
 const mediaCache = {};
 function loadMedia(path, type) {
   if (!mediaCache[path]) {
-    mediaCache[path] = fetch(path).then(r => r.text()).then(b64 => {
+    mediaCache[path] = fetch(path + '?v=2').then(r => r.text()).then(b64 => {
       const bin = atob(b64.trim());
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
