@@ -69,6 +69,13 @@ details p{color:var(--muted);margin:10px 0 2px}
 .safety details summary::-webkit-details-marker{display:none}
 .safety details summary::after{content:"▾";color:var(--orange);font-size:20px;transition:transform .25s}
 .safety details[open] summary::after{transform:rotate(180deg)}
+.costs details{padding:18px 20px}
+.costs summary{font-size:20px;font-weight:900;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.costs summary::-webkit-details-marker{display:none}
+.costs summary::after{content:"▾";color:var(--orange);font-size:22px;transition:transform .25s}
+.costs details[open] summary::after{transform:rotate(180deg)}
+.costs .price{font-size:26px;font-weight:900;color:var(--orange);margin:16px 0 4px;line-height:1.3}
+.costs p{color:var(--muted)}
 footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -92,9 +99,18 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
     <div class="cards">
       <div class="card"><div class="big">40 perc</div><div class="lbl">repülési élmény profi tandempilótával</div></div>
       <div class="card"><div class="big">3D videó</div><div class="lbl">ajándék emlékvideó a repülésedről</div></div>
-      <div class="card"><div class="big">45 000 Ft</div><div class="lbl">fejenként, névre szóló voucher kártyával</div></div>
+      <div class="card"><div class="big">Voucher</div><div class="lbl">névre szóló kártyával, ajándékba is adható</div></div>
     </div>
     <p class="lead" style="margin-top:18px">⚖️ <strong>Utas súlyhatár: maximum 110 kg.</strong> 🌤️ A repülés időjárásfüggő: erős szélben, zivataros vagy felhős időben nem szállunk fel — ilyenkor új időpontot egyeztetünk. Nálunk a biztonság az első, ezért csak nyugodt körülmények között emelkedünk a levegőbe.</p>
+  </section>
+
+  <section class="costs">
+    <details>
+      <summary>💰 Költségek</summary>
+      <p class="price">40 perces élményrepülés ajándék 3D videóval: 45 000 Ft/fő</p>
+      <p>Őszintén: a motoros siklóernyőzés nem olcsó sport, és egy ilyen gép fenntartása komoly költséggel jár. A Fresh Breeze XCitor minden évben felülvizsgálaton és vizsgáztatáson esik át, a biztonsági előírások betartása, a mentőrendszer és az ernyő rendszeres ellenőrzése, a folyamatos karbantartás, valamint az emelkedő üzemanyagárak mind benne vannak ebben az árban.</p>
+      <p>Ezeken nem spórolunk — mert a biztonság nem tűr kompromisszumot. Az ár azt a minőséget, felkészültséget és biztonságot fedezi, amellyel minden felszállásnál nyugodtan emelkedhetünk a levegőbe.</p>
+    </details>
   </section>
 
   <section>
@@ -195,6 +211,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
 
   <section>
     <h2><span class="em">❓</span>Gyakori kérdések</h2>
+    <details><summary>Mennyibe kerül a repülés?</summary><p>Az árat és azt is, mi minden van benne, a fenti „💰 Költségek” fül alatt találod.</p></details>
     <details><summary>Mennyi ideig tart a repülés?</summary><p>40 percet töltünk a levegőben, profi tandempilótával.</p></details>
     <details><summary>Mi jár az élményhez?</summary><p>Ajándék 3D emlékvideó készül a repülésedről, és névre szóló voucher kártyát is kapsz.</p></details>
     <details><summary>Mikor lehet repülni?</summary><p>A repülési szezon tavasztól ősz végéig tart. Kizárólag nyugodt esti szélben: napnyugta előtt kb. 1,5 órával találkozunk. Az időjárástól függően legfeljebb 3 konkrét időpontot ajánlunk fel a szezon során.</p></details>
