@@ -39,6 +39,8 @@ h2{font-size:26px;margin:0 0 14px}h2 .em{margin-right:6px}
 .gift{background:linear-gradient(135deg,#2a1a08,#1e1e1e 60%);border:1px solid #4a2c10;border-radius:16px;padding:24px 20px}
 label{display:block;margin-bottom:5px;color:var(--muted);font-size:14px}
 .form-group{margin-bottom:15px}
+.terms{display:flex;align-items:flex-start;gap:10px;margin:0 0 15px;color:var(--muted);font-size:14px;line-height:1.45;cursor:pointer}
+.terms input[type="checkbox"]{width:20px;height:20px;flex:0 0 auto;margin:1px 0 0;padding:0;accent-color:var(--orange);cursor:pointer}
 input{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#2a2a2a;color:#fff;font-size:16px}
 input:focus{border-color:var(--orange);outline:none}
 .btn{background:var(--orange);color:#fff;border:none;width:100%;padding:15px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
@@ -237,6 +239,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
         <label for="f-period">Tervezett időszak / hónap</label>
         <input type="text" id="f-period" name="period" placeholder="pl. Május közepe / Hétvégék">
       </div>
+      <label class="terms" for="f-terms"><input type="checkbox" id="f-terms" required> Betöltöttem a 14 éves kort, és elfogadom a jelentkezési feltételeket.</label>
       <button type="submit" class="btn" id="submitBtn">Regisztráció beküldése</button>
       <div id="formMsg" class="msg" role="status"></div>
     </form>
