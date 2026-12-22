@@ -68,7 +68,8 @@ details p{color:var(--muted);margin:10px 0 2px}
 .safety .machine{margin:0;border-radius:14px;overflow:hidden;background:#222}
 .safety .machine img{width:100%;height:100%;min-height:200px;object-fit:cover;display:block;opacity:0;transition:opacity .5s}
 .safety .machine img.loaded{opacity:1}
-.safety .machine figcaption{font-size:13px;color:var(--muted);padding:8px 12px;background:rgba(255,255,255,.04)}
+.safety .machinegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.machine figcaption{font-size:13px;color:var(--muted);padding:8px 12px;background:rgba(255,255,255,.04)}
 .safety details{background:rgba(255,255,255,.04);border:1px solid rgba(31,74,115,.9);margin:18px 0 0}
 .safety details summary{font-size:17px;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .safety details summary::-webkit-details-marker{display:none}
@@ -151,7 +152,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
       <summary>👨‍✈️ A pilótáról</summary>
       <div class="intro">
         <div>
-          <p class="lead">Közel 20 éves szakmai tapasztalattal a hátam mögött repülök, P1 és P2, hátimotoros, paratrike, valamint tandem paratrike minősítéssel. Közel 400 igazoltan repült óra tapasztalatával minden felszállásnál ugyanaz a szabály vezet: a biztonságot mindig az első helyre helyezve emelkedünk a levegőbe — nyugodtan, felkészülten, kapkodás nélkül.</p>
+          <p class="lead">Közel 20 éves szakmai tapasztalattal a hátam mögött repülök, Pilóta 1, Pilóta 2, hátimotoros, paratrike, valamint tandem paratrike minősítéssel. Közel 400 igazoltan repült óra tapasztalatával minden felszállásnál ugyanaz a szabály vezet: a biztonságot mindig az első helyre helyezve emelkedünk a levegőbe — nyugodtan, felkészülten, kapkodás nélkül.</p>
         </div>
         <figure class="machine">
           <img data-media="media/pilota.jpg.b64" alt="A pilóta a Fresh Breeze XCitor fedélzetén repülés közben" loading="lazy">
@@ -163,12 +164,17 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
       <summary>🪂 A gépről</summary>
       <div class="intro">
         <div>
-          <p class="lead">Ez nem egy „sufni-tuning” repülő eszköz. A Fresh Breeze XCitor gyári, német gyártású, DULV-engedélyes kétszemélyes motorschirm-trike — Magyarországon ez az egyetlen példány, és nálunk repülhetsz vele.</p>
+          <p class="lead">Ez nem egy „sufni-tuning” repülő eszköz. A Fresh Breeze XCitor gyári, német gyártású, DULV-engedélyes kétszemélyes paratrike — Magyarországon ez az egyetlen példány, és nálunk repülhetsz vele.</p>
         </div>
         <figure class="machine">
           <img data-media="media/gal-08-zold-mezo.jpg.b64" alt="Fresh Breeze XCitor trike repülés közben, zöld mező fölött" loading="lazy">
           <figcaption>A Fresh Breeze XCitor — Magyarországon egyedüli példány</figcaption>
         </figure>
+      </div>
+      <div class="machinegrid">
+        <figure class="machine"><img data-media="media/gep-foldon.jpg.b64" alt="Fresh Breeze XCitor paratrike a földön, narancssárga ernyővel" loading="lazy"><figcaption>Az XCitor felszállás előtt, a mezőn</figcaption></figure>
+        <figure class="machine"><img data-media="media/gep-naplemente.jpg.b64" alt="Fresh Breeze XCitor paratrike naplementében a földön" loading="lazy"><figcaption>Indulásra készen naplementében</figcaption></figure>
+        <figure class="machine"><img data-media="media/gep-ules.jpg.b64" alt="Az XCitor ülése, hevedere és headsetje közelről" loading="lazy"><figcaption>Kényelmes ülés, heveder és headset az utasnak</figcaption></figure>
       </div>
     <ul>
       <li><strong>🇩🇪 DULV típusengedély</strong><span>A német ultrakönnyű szövetség (DULV) mintaellenőrzésével rendelkezik (Gerätekennblatt DULV.58605-71).</span></li>
@@ -200,7 +206,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
       <summary>🎁 Ajándék voucher</summary>
       <div class="tabbody">
 <img class="voucherimg" data-media="media/voucher.jpg.b64" alt="Skyride Hungary ajándékutalvány élményrepülésre" loading="lazy">
-    <p>Az élmény ajándékba is adható — születésnapra, évfordulóra, karácsonyra. A most megvásárolt voucherek a <strong>2027-es szezonban, tavasztól ősz végéig</strong> repülhetők le. Jelentkezéskor a tervezett időszak mezőben jelezd, ha ajándékba szánod, és azt is, kinek szól.</p>
+    <p>Az élmény ajándékba is adható — születésnapra, évfordulóra, karácsonyra. A voucher <strong>az átadástól számított egy évig érvényes</strong>, és a repülési szezonban, tavasztól ősz végéig repülhető le. Jelentkezéskor a tervezett időszak mezőben jelezd, ha ajándékba szánod, és azt is, kinek szól.</p>
     <a class="cta" href="#jelentkezes">Vouchert kérek</a>
       </div>
     </details>
@@ -216,6 +222,8 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
       <p><strong>Korhatár:</strong> a repülés betöltött 14 éves kortól vehető igénybe.</p>
       <p><strong>Időpont-egyeztetés:</strong> minden jelentkezőnek három időpontot ajánlunk fel, az időjárás és a nyugodt szélviszonyok figyelembevételével. Ha valaki a harmadik felajánlott időpontot sem tudja elfogadni, hátrébb sorolódik a várólistán — így fair módon lehetőséget biztosítunk az újonnan jelentkezőknek is, és senki nem foglalja le hosszú időre a helyeket. Természetesen a sorrendbe később újra be lehet kerülni.</p>
       <p><strong>Időjárás:</strong> erős szélben, zivataros vagy felhős időben nem szállunk fel — ilyenkor új időpontot egyeztetünk. Nálunk a biztonság az első, ezért csak nyugodt körülmények között emelkedünk a levegőbe.</p>
+      <h3>Utasnyilatkozat</h3>
+      <p>A jelentkezéssel kijelentem, hogy a tandem élményrepülésen saját elhatározásomból, önként veszek részt. Tudomásul veszem, hogy a repülés — így a paratrike-kal végzett tandemrepülés is — a természeténél fogva kockázattal járó tevékenység; a pilóta tájékoztatott a repülés menetéről és a követendő magatartásról, valamint arról, hogy a legnagyobb körültekintés mellett sem zárható ki minden kockázat, így a személyi sérülés lehetősége sem. Kijelentem, hogy betöltöttem a 14 éves kort (18 év alatti utas esetén szülő/törvényes képviselő hozzájárulása szükséges); testsúlyom nem haladja meg a 110 kg-ot; egészségi állapotom a repülésben való részvételt nem akadályozza, különösen nincs olyan szív-, keringési, gerinc-, ízületi vagy egyéb betegségem, illetve gyógyszeres kezelésem, amelyről a pilótát tájékoztatnom kellene — ilyen fennállása esetén azt a pilótával előzetesen közlöm; alkohol vagy tudatmódosító szer hatása alatt nem állok; a pilóta utasításait a felszállás, a repülés és a leszállás során mindenkor betartom. Tudomásul veszem, hogy a repülés megkezdéséről, elhalasztásáról vagy megszakításáról az időjárási és biztonsági körülmények alapján a pilóta dönt. A repülésen való részvételt a fentiek ismeretében, saját felelősségemre vállalom.</p>
     </details>
   </section>
 
@@ -239,7 +247,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
         <label for="f-period">Tervezett időszak / hónap</label>
         <input type="text" id="f-period" name="period" placeholder="pl. Május közepe / Hétvégék">
       </div>
-      <label class="terms" for="f-terms"><input type="checkbox" id="f-terms" required> Betöltöttem a 14 éves kort, és elfogadom a jelentkezési feltételeket.</label>
+      <label class="terms" for="f-terms"><input type="checkbox" id="f-terms" required> Betöltöttem a 14 éves kort, és elfogadom a jelentkezési feltételeket és az utasnyilatkozatot.</label>
       <button type="submit" class="btn" id="submitBtn">Regisztráció beküldése</button>
       <div id="formMsg" class="msg" role="status"></div>
     </form>
@@ -267,7 +275,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13p
     <details><summary>Mennyire biztonságos?</summary><p>A biztonság nem tűr kompromisszumot. A Fresh Breeze XCitor Magyarországon egyedüli példány, DULV típusengedéllyel (DULV.58605-71), gyári Magnum 450 rakétás mentőrendszerrel, amely vészhelyzetben 3 másodperc alatt nyílik, és 6 g terhelésre tesztelt alumínium vázzal. A gép évente felülvizsgálaton esik át.</p></details>
     <details><summary>Mi van rossz időben?</summary><p>A repülés időjárásfüggő: erős szélben, zivataros vagy felhős időben nem szállunk fel, ilyenkor új időpontot egyeztetünk. A biztonság az első, ezért csak nyugodt körülmények között repülünk.</p></details>
     <details><summary>Hogyan jelentkezem?</summary><p>Töltsd ki a fenti űrlapot a neveddel, súlyoddal és telefonszámoddal. A státuszodat később a telefonszámoddal tudod lekérdezni ezen az oldalon.</p></details>
-    <details><summary>Ajándékba is adható?</summary><p>Igen, ajándék voucher vásárolható. A most megvásárolt voucherek a 2027-es szezonban, tavasztól ősz végéig repülhetők le; jelentkezéskor jelezd a tervezett időszak mezőben, hogy ajándékba szánod.</p></details>
+    <details><summary>Ajándékba is adható?</summary><p>Igen, ajándék voucher vásárolható. A voucher az átadástól számított egy évig érvényes, és a repülési szezonban, tavasztól ősz végéig repülhető le; jelentkezéskor jelezd a tervezett időszak mezőben, hogy ajándékba szánod.</p></details>
       </div>
     </details>
     <details>
@@ -294,7 +302,7 @@ const SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbyyeSbTmC9KEPxN
 const mediaCache = {};
 function loadMedia(path, type) {
   if (!mediaCache[path]) {
-    mediaCache[path] = fetch(path + '?v=2').then(r => r.text()).then(b64 => {
+    mediaCache[path] = fetch(path + '?v=3').then(r => r.text()).then(b64 => {
       const bin = atob(b64.trim());
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
